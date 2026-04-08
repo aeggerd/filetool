@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"os/signal"
@@ -14,7 +15,6 @@ var rootCmd = &cobra.Command{
 	Short: "File backup and encryption tool",
 }
 
-
 func main() {
 	rootCmd.AddCommand(backupCmd)
 	rootCmd.AddCommand(encryptCmd)
@@ -23,13 +23,11 @@ func main() {
 	rootCmd.Execute()
 }
 
-func HandleCleanup() {
-	c := make(chan os.Signal, 1)
-	signal.Notify(c, os.Interrupt, syscall.SIGTERM)
-	go func() {
-		<-c
-		fmt.Println("\nCleaning up decrypted files...")
-		CleanUpDecryptedFiles()
-		os.Exit(0)
-	}()
+func WaitForCleanupSignal() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	<-ctx.Done()
+	fmt.Println("\nCleaning up decrypted files...")
+	CleanUpDecryptedFiles()
 }

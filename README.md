@@ -10,7 +10,7 @@ A secure, fast, and user-friendly command-line tool for file encryption, decrypt
 
 - 🔒 **AES-256 Encryption**: Each file encrypted with unique IV for maximum security
 - 📁 **Indexed Archives**: Fast file listing without decryption via JSON index
-- 🎯 **Interactive Decryption**: Multi-select UI for choosing which files to decrypt  
+- 🎯 **Interactive Decryption**: Bubble Tea file picker with filtering and stable scrolling
 - 📊 **Progress Tracking**: Real-time progress bars for all operations
 - 🧹 **Auto Cleanup**: Temporary files automatically removed on exit
 - 🔄 **Incremental Backup**: Only copies modified files for efficiency
@@ -72,9 +72,19 @@ filetool decrypt output.enc
 
 Features:
 - Lists all files in the archive instantly (no decryption needed)
-- Interactive multi-select interface
-- Choose destination directory
-- Automatic cleanup of temporary files
+- Interactive multi-select interface with filtering
+- Temporary extraction directory by default for safer cleanup
+- Optional `--keep` or `--output <dir>` for persistent extracted files
+
+Examples:
+
+```bash
+# Keep extracted files in a timestamped folder in the current directory
+filetool decrypt output.enc --keep
+
+# Extract directly into a chosen folder
+filetool decrypt output.enc --output ./restored-files
+```
 
 ### Backup Files
 
@@ -129,6 +139,7 @@ sudo mv filetool-* /usr/local/bin/filetool
 - **IV Generation**: Cryptographically secure random IV per file
 - **Archive Format**: ZIP with no compression (files already encrypted)
 - **Index**: Unencrypted JSON metadata for fast file listing
+- **Terminal UI**: Bubble Tea-based selector for large archives
 
 ### Security Best Practices
 
@@ -252,7 +263,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - [Cobra](https://github.com/spf13/cobra) - CLI framework
-- [Survey](https://github.com/AlecAivazis/survey) - Interactive prompts
+- [Bubble Tea](https://github.com/charmbracelet/bubbletea) - Terminal UI
 - [ProgressBar](https://github.com/schollz/progressbar) - Progress indication
 - [Go Team](https://golang.org/) - Amazing programming language
 
